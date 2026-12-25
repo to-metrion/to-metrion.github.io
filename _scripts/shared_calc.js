@@ -453,7 +453,7 @@ function autoTerrainAbilities(ability) {
 function autoSetWeatherTerrain(currentAbility, newAbility, opponentAbility) {
 	setNewFieldEffect("weather", currentAbility, newAbility, opponentAbility, manuallySetWeather, autoWeatherAbilities);
 	let newTerrain = setNewFieldEffect("terrain", currentAbility, newAbility, opponentAbility, manuallySetTerrain, autoTerrainAbilities);
-	if (currentAbility !== newAbility && curTerrain !== newTerrain && (curTerrain || newTerrain)) {
+	if (newTerrain !== null && currentAbility !== newAbility && curTerrain !== newTerrain && (curTerrain || newTerrain)) {
 		terrainChange(newTerrain);
 	}
 }
@@ -464,16 +464,18 @@ function setNewFieldEffect(effectType, currentAbility, newAbility, opponentAbili
 	let newAbilityEffect = effectAbilities(newAbility);
 	// check if setting a new effect
 	if (newAbilityEffect !== "") {
-		if (!(newAbility in strongWeatherAbilities) &&
-			Object.values(strongWeatherAbilities).includes(currentEffect) && !(currentAbility in strongWeatherAbilities)) {
-			return;
+		if (effectType == "weather" &&
+			!(newAbility in strongWeatherAbilities) &&
+			!(currentAbility in strongWeatherAbilities) &&
+			Object.values(strongWeatherAbilities).includes(currentEffect)) {
+			return null;
 		}
 		newEffect = newAbilityEffect;
 	}
-	// check if need to switch to the opponent's effect
+	// check if the opponent has an effect that needs to be switched to
 	else if (effectAbilities(currentAbility) !== currentEffect) {
 		// don't change to the opponent's effect if this mon's old ability doesn't match the current effect
-		return;
+		return null;
 	} else if (effectAbilities(opponentAbility)) {
 		newEffect = effectAbilities(opponentAbility);
 	}
@@ -1531,7 +1533,7 @@ function Side(format, terrain, weather, isAuraFairy, isAuraDark, isAuraBreak, is
 	this.isRuinBeads = isRuinBeads;
 }
 
-// note that this function only checks the setdex against the currently selected game.
+// This function only checks the setdex against the currently selected game.
 function validateSetdex(ignoreMoves = false) {
 	let failedValidation = false;
 	for (const [speciesName, speciesSets] of Object.entries(setdex)) {
