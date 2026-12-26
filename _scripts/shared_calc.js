@@ -24,14 +24,25 @@ function validate(obj, min, max) {
 	obj.val(Math.max(min, Math.min(max, ~~obj.val())));
 }
 
+var manuallySetCrits = [
+	[ false, false, false, false ],
+	[ false, false, false, false ],
+];
+
+$(".move-crit").change(function () {
+	let sideIndex = this.id.slice(-2, -1) === "R" ? 1 : 0;
+	let moveIndex = parseInt(this.id.slice(-1)) - 1;
+	manuallySetCrits[sideIndex][moveIndex] = $(this).prop("checked");
+});
+
 $(".max").bind("keyup change", function () {
-	var poke = $(this).closest(".poke-info");
+	let poke = $(this).closest(".poke-info");
 	calcHP(poke);
 	calcStats(poke);
 });
 
 $(".max-level").bind("keyup change", function () {
-	var poke = $(this).closest(".poke-info");
+	let poke = $(this).closest(".poke-info");
 	calcHP(poke);
 	calcStats(poke);
 });
@@ -785,8 +796,9 @@ $(".move-selector").change(function () {
 	moveGroupObj.children(".move-bp").val(move.bp);
 	moveGroupObj.children(".move-type").val(move.type);
 	moveGroupObj.children(".move-cat").val(move.category);
-	let forceCrit = move.alwaysCrit || (!isNeutralizingGas && ability === "Merciless" && move.category && $(".status")[pokeInfo.prop("id") == "p1" ? 1 : 0].value.endsWith("Poisoned"));
-	moveGroupObj.children(".move-crit").prop("checked", forceCrit);
+	let opponentIndex = pokeInfo.prop("id") == "p1" ? 1 : 0;
+	let applyMerciless = ability === "Merciless" && $(".status")[opponentIndex].value.endsWith("Poisoned") && move.category && !isNeutralizingGas;
+	moveGroupObj.children(".move-crit").prop("checked", move.alwaysCrit || applyMerciless);
 	let moveHits = moveGroupObj.children(".move-hits");
 	moveHits.empty();
 	let maxMultiHits = move.maxMultiHits;
@@ -806,6 +818,8 @@ $(".move-selector").change(function () {
 	if (!($(this).closest("poke-info").find(".max").prop("checked"))) {
 		moveGroupObj.children(".move-z").prop(".move-max", false);
 	}
+	let moveIndex = parseInt(moveGroupObj.prop("class").slice(-1)) - 1;
+	manuallySetCrits[opponentIndex == 0 ? 1 : 0][moveIndex];
 });
 
 var oldItemNames = {

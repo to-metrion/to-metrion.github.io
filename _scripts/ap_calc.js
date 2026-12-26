@@ -61,12 +61,12 @@ function autoSetCrits(pokeNum) {
 	let pokeInfo = $("#p" + pokeNum);
 	let opponentIndex = pokeNum === 1 ? 1 : 0;
 
-	let merciless = pokeInfo.find(".ability").val() === "Merciless" && $(".status")[opponentIndex].value.includes("Poisoned");
+	let applyMerciless = pokeInfo.find(".ability").val() === "Merciless" && $(".status")[opponentIndex].value.includes("Poisoned") && move.category;
 	for (let i = 1; i <= 4; i++) {
 		let moveInfo = pokeInfo.find(".move" + i);
 		let moveName = moveInfo.find("select.move-selector").val();
 		let move = moves[moveName] || moves["(No Move)"];
-		moveInfo.children(".move-crit").prop("checked", move.alwaysCrit || (merciless && move.category));
+		moveInfo.children(".move-crit").prop("checked", move.alwaysCrit || manuallySetCrits[pokeNum - 1][i - 1] || applyMerciless);
 	}
 }
 
