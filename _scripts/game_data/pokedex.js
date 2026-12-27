@@ -18031,7 +18031,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 70
 		},
 		"w": 42.3,
-		"abilities": [""]
+		"abilities": ["Magic Bounce"]
 	},
 	"Mega Victreebel": {
 		"t1": "Grass",
@@ -18045,21 +18045,21 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 70
 		},
 		"w": 125.5,
-		"abilities": [""]
+		"abilities": ["Innards Out"]
 	},
 	"Mega Starmie": {
 		"t1": "Water",
 		"t2": "Psychic",
 		"bs": {
 			"hp": 60,
-			"at": 140, // TODO
+			"at": 100,
 			"df": 105,
 			"sa": 130,
 			"sd": 105,
 			"sp": 120
 		},
 		"w": 80,
-		"abilities": [""]
+		"abilities": ["Huge Power"]
 	},
 	"Mega Dragonite": {
 		"t1": "Dragon",
@@ -18073,7 +18073,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 100
 		},
 		"w": 290,
-		"abilities": [""]
+		"abilities": ["Multiscale"]
 	},
 	"Mega Meganium": {
 		"t1": "Grass",
@@ -18087,7 +18087,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 80
 		},
 		"w": 201,
-		"abilities": [""]
+		"abilities": ["Mega Sol"]
 	},
 	"Mega Feraligatr": {
 		"t1": "Water",
@@ -18101,7 +18101,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 78
 		},
 		"w": 108.8,
-		"abilities": [""]
+		"abilities": ["Dragonize"]
 	},
 	"Mega Skarmory": {
 		"t1": "Steel",
@@ -18115,7 +18115,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 110
 		},
 		"w": 40.4,
-		"abilities": [""]
+		"abilities": ["Stalwart"]
 	},
 	"Mega Froslass": {
 		"t1": "Ice",
@@ -18129,7 +18129,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 120
 		},
 		"w": 29.6,
-		"abilities": [""]
+		"abilities": ["Snow Warning"]
 	},
 	"Mega Heatran": {
 		"t1": "Fire",
@@ -18143,7 +18143,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 67
 		},
 		"w": 570,
-		"abilities": [""]
+		"abilities": ["Water Compaction"]
 	},
 	"Mega Darkrai": {
 		"t1": "Dark",
@@ -18156,7 +18156,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 85
 		},
 		"w": 240,
-		"abilities": [""]
+		"abilities": [""] // TODO
 	},
 	"Mega Emboar": {
 		"t1": "Fire",
@@ -18170,7 +18170,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 75
 		},
 		"w": 180.3,
-		"abilities": [""]
+		"abilities": ["Mold Breaker"]
 	},
 	"Mega Excadrill": {
 		"t1": "Ground",
@@ -18184,7 +18184,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 103
 		},
 		"w": 60,
-		"abilities": [""]
+		"abilities": ["Piercing Drill"]
 	},
 	"Mega Scolipede": {
 		"t1": "Bug",
@@ -18198,7 +18198,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 62
 		},
 		"w": 130.5,
-		"abilities": [""]
+		"abilities": ["Shell Armor"]
 	},
 	"Mega Scrafty": {
 		"t1": "Dark",
@@ -18212,7 +18212,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 68
 		},
 		"w": 31,
-		"abilities": [""]
+		"abilities": ["Intimidate"]
 	},
 	"Mega Eelektross": {
 		"t1": "Electric",
@@ -18226,7 +18226,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 80
 		},
 		"w": 180,
-		"abilities": [""]
+		"abilities": ["Eelevate"]
 	},
 	"Mega Chandelure": {
 		"t1": "Ghost",
@@ -18240,7 +18240,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 90
 		},
 		"w": 69.6,
-		"abilities": [""]
+		"abilities": ["Infiltrator"]
 	},
 	"Mega Chesnaught": {
 		"t1": "Grass",
@@ -18254,7 +18254,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 44
 		},
 		"w": 90,
-		"abilities": [""]
+		"abilities": ["Bulletproof"]
 	},
 	"Mega Delphox": {
 		"t1": "Fire",
@@ -18268,7 +18268,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 134
 		},
 		"w": 39,
-		"abilities": [""]
+		"abilities": ["Levitate"]
 	},
 	"Mega Greninja": {
 		"t1": "Water",
@@ -18282,7 +18282,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 142
 		},
 		"w": 40,
-		"abilities": [""]
+		"abilities": ["Protean"]
 	},
 	"Mega Pyroar": {
 		"t1": "Fire",
@@ -18296,7 +18296,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 126
 		},
 		"w": 93.3,
-		"abilities": [""]
+		"abilities": ["Fire Mane"]
 	},
 	"Mega Floette-E": {
 		"t1": "Fairy",
@@ -18309,7 +18309,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 102
 		},
 		"w": 100.8,
-		"abilities": [""]
+		"abilities": ["Fairy Aura"]
 	},
 	"Mega Malamar": {
 		"t1": "Dark",
@@ -18323,7 +18323,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 88
 		},
 		"w": 69.8,
-		"abilities": [""]
+		"abilities": ["Contrary"]
 	},
 	"Mega Barbaracle": {
 		"t1": "Rock",
@@ -18337,7 +18337,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 88
 		},
 		"w": 100,
-		"abilities": [""]
+		"abilities": ["Tough Claws"]
 	},
 	"Mega Dragalge": {
 		"t1": "Poison",
@@ -18351,7 +18351,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 44
 		},
 		"w": 100.3,
-		"abilities": [""]
+		"abilities": ["Regenerator"]
 	},
 	"Mega Hawlucha": {
 		"t1": "Fighting",
@@ -18365,7 +18365,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 118
 		},
 		"w": 25,
-		"abilities": [""]
+		"abilities": ["No Guard"]
 	},
 	"Mega Zygarde": {
 		"t1": "Dragon",
@@ -18379,7 +18379,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 100
 		},
 		"w": 610,
-		"abilities": [""]
+		"abilities": [""] // TODO
 	},
 	"Mega Drampa": {
 		"t1": "Normal",
@@ -18393,7 +18393,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 36
 		},
 		"w": 240.5,
-		"abilities": [""]
+		"abilities": ["Berserk"]
 	},
 	"Mega Zeraora": {
 		"t1": "Electric",
@@ -18406,7 +18406,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 153
 		},
 		"w": 44.5,
-		"abilities": [""]
+		"abilities": [""] // TODO
 	},
 	"Mega Falinks": {
 		"t1": "Fighting",
@@ -18419,7 +18419,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 100
 		},
 		"w": 99,
-		"abilities": [""]
+		"abilities": ["Defiant"]
 	},
 	"Mega Raichu X": {
 		"t1": "Electric",
@@ -18432,7 +18432,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 110
 		},
 		"w": 38,
-		"abilities": [""]
+		"abilities": ["Electric Surge"]
 	},
 	"Mega Raichu Y": {
 		"t1": "Electric",
@@ -18445,7 +18445,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 130
 		},
 		"w": 26,
-		"abilities": [""]
+		"abilities": ["No Guard"]
 	},
 	"Mega Chimecho": {
 		"t1": "Psychic",
@@ -18459,7 +18459,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 65
 		},
 		"w": 8,
-		"abilities": [""]
+		"abilities": ["Levitate"]
 	},
 	"Mega Absol Z": {
 		"t1": "Dark",
@@ -18473,7 +18473,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 151
 		},
 		"w": 49,
-		"abilities": [""]
+		"abilities": ["Sharpness"]
 	},
 	"Mega Staraptor": {
 		"t1": "Fighting",
@@ -18487,7 +18487,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 110
 		},
 		"w": 50,
-		"abilities": [""]
+		"abilities": ["Contrary"]
 	},
 	"Mega Garchomp Z": {
 		"t1": "Dragon",
@@ -18500,7 +18500,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 151
 		},
 		"w": 99,
-		"abilities": [""]
+		"abilities": ["Levitate"]
 	},
 	"Mega Lucario Z": {
 		"t1": "Fighting",
@@ -18514,7 +18514,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 151
 		},
 		"w": 49.4,
-		"abilities": [""]
+		"abilities": ["Aura Guard"]
 	},
 	"Mega Golurk": {
 		"t1": "Ground",
@@ -18528,7 +18528,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 55
 		},
 		"w": 330,
-		"abilities": [""]
+		"abilities": ["Unseen Fist"]
 	},
 	"Mega Meowstic": {
 		"t1": "Psychic",
@@ -18541,7 +18541,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 124
 		},
 		"w": 10.1,
-		"abilities": [""]
+		"abilities": ["Trace"]
 	},
 	"Mega Crabominable": {
 		"t1": "Fighting",
@@ -18555,7 +18555,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 33
 		},
 		"w": 252.8,
-		"abilities": [""]
+		"abilities": ["Iron Fist"]
 	},
 	"Mega Golisopod": {
 		"t1": "Bug",
@@ -18569,7 +18569,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 40
 		},
 		"w": 148,
-		"abilities": [""]
+		"abilities": ["Tough Claws"]
 	},
 	"Mega Magearna": {
 		"t1": "Steel",
@@ -18583,7 +18583,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 95
 		},
 		"w": 248.1,
-		"abilities": [""]
+		"abilities": [""] // TODO
 	},
 	"Mega Scovillain": {
 		"t1": "Grass",
@@ -18597,7 +18597,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 75
 		},
 		"w": 22,
-		"abilities": [""]
+		"abilities": ["Spicy Spray"]
 	},
 	"Mega Baxcalibur": {
 		"t1": "Dragon",
@@ -18611,7 +18611,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 87
 		},
 		"w": 315,
-		"abilities": [""]
+		"abilities": ["Thermal Exchange"]
 	},
 	"Mega Tatsugiri": {
 		"t1": "Dragon",
@@ -18625,7 +18625,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 92
 		},
 		"w": 24,
-		"abilities": [""]
+		"abilities": ["Special Order"]
 	},
 	"Mega Glimmora": {
 		"t1": "Rock",
@@ -18639,7 +18639,7 @@ var POKEDEX_MEGAS_LEGENDS_ZA = {
 			"sp": 101
 		},
 		"w": 77,
-		"abilities": [""]
+		"abilities": ["Adaptability"]
 	},
 	"Absol": { "formes": ["Absol", "Mega Absol", "Mega Absol Z"] },
 	"Garchomp": { "formes": ["Garchomp", "Mega Garchomp", "Mega Garchomp Z"] },
@@ -18653,13 +18653,13 @@ for (let megaDex of [POKEDEX_MEGAS_ORAS, POKEDEX_MEGAS_LEGENDS_ZA]) {
 		if (!megaSpecies.startsWith("Mega ")) {
 			continue;
 		}
-		species = megaSpecies.substring(5);
+		let baseSpecies = megaSpecies.substring(5);
 		if ([" X", " Y", " Z"].some(suffix => megaSpecies.endsWith(suffix))) {
-			species = species.substring(0, species.length - 2);
+			baseSpecies = baseSpecies.substring(0, baseSpecies.length - 2);
 		}
-		megaDex[megaSpecies].hasBaseForme = species;
-		if (!(species in megaDex)) {
-			megaDex[species] = { "formes": [species, megaSpecies] };
+		megaDex[megaSpecies].hasBaseForme = baseSpecies;
+		if (!(baseSpecies in megaDex)) {
+			megaDex[baseSpecies] = { "formes": [baseSpecies, megaSpecies] };
 		}
 	}
 }
