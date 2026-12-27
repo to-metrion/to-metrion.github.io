@@ -281,7 +281,8 @@ function getDamageResult(attacker, defender, move, field) {
 		move.isBullet && defender.curAbility === "Bulletproof" ||
 		move.isSound && defender.curAbility === "Soundproof" ||
 		move.isWind && defender.curAbility === "Wind Rider" ||
-		move.isMLG && defender.curAbility === "Sturdy") {
+		move.isMLG && defender.curAbility === "Sturdy" ||
+		move.isExplosive && defender.curAbility === "Damp") {
 		description.defenderAbility = defender.curAbility;
 		return {"damage": [0], "description": buildDescription(description)};
 	}
