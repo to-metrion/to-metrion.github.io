@@ -624,7 +624,7 @@ function applyDownload(oldAbility, newAbility, pokeNum) {
 	let downloaderIndex = pokeNum - 1;
 	let opponentIndex = downloaderIndex === 0 ? 1 : 0;
 	// if an active Download is deactivated, reverse the effect of Download that was previously applied
-	let undoEffect = !$(".isActivated")[downloaderIndex].checked || (oldAbility === "Download" && newAbility !== "Download");
+	let undoEffect = !$(".isActivated")[downloaderIndex].checked || oldAbility === "Download";
 	if (undoEffect) {
 		// if undoing the effect, undo the stat that was previously applied (not based on the current opponent stats)
 		applyBoostChange(pokeNum, appliedDownloadStat[downloaderIndex], -1);
@@ -643,7 +643,8 @@ function applyDownload(oldAbility, newAbility, pokeNum) {
 // Due to the additional logic associated with them, Embody Aspect and Download are handled separately
 var statAbilities = {
 	"Intrepid Sword": AT,
-	"Dauntless Shield": DF
+	"Dauntless Shield": DF,
+	"Special Order": SA
 }
 
 function applyStatAbilities(oldAbility, newAbility, pokeNum) {
