@@ -467,7 +467,7 @@ function placeBsBtn() {
 		let massCalcInfo = performCalculations();
 		let endTime = performance.now();
 		console.log("honkalculated " + massCalcInfo.setsCount + " sets in " + Math.round(endTime - startTime) + "ms");
-		$("#ohkoCounter").text("OHKOs: " + Math.round(massCalcInfo.ohkoCount * 100 / massCalcInfo.setsCount) + "% (" + massCalcInfo.ohkoCount + "/" + massCalcInfo.setsCount + ")");
+		$("#ohkoCounter").text((mode === "one-vs-all" ? "Guaranteed " : "") + "OHKOs: " + Math.round(massCalcInfo.ohkoCount * 100 / massCalcInfo.setsCount) + "% (" + massCalcInfo.ohkoCount + "/" + massCalcInfo.setsCount + ")");
 	});
 }
 
