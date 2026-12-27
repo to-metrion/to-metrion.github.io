@@ -1093,45 +1093,6 @@ $(".forme").change(function () {
 	//}
 });
 
-/*function getTerrainEffects() {
-	var className = $(this).prop("className");
-	className = className.substring(0, className.indexOf(" "));
-	switch (className) {
-	case "type1":
-	case "type2":
-	case "ability":
-	case "item":
-		var id = $(this).closest(".poke-info").prop("id");
-		let terrainValue = $("input:checkbox[name='terrain']:checked").val();
-		if (terrainValue === "Electric") {
-			$("#" + id).find("[value='Asleep']").prop("disabled", isGroundedTerrain($("#" + id)));
-		} else if (terrainValue === "Misty") {
-			$("#" + id).find(".status").prop("disabled", isGroundedTerrain($("#" + id)));
-		}
-		break;
-	default:
-		$("input:checkbox[name='terrain']").not(this).prop("checked", false);
-		if ($(this).prop("checked") && $(this).val() === "Electric") {
-			$("#p1").find("[value='Asleep']").prop("disabled", isGroundedTerrain($("#p1")));
-			$("#p2").find("[value='Asleep']").prop("disabled", isGroundedTerrain($("#p2")));
-		} else if ($(this).prop("checked") && $(this).val() === "Misty") {
-			$("#p1").find(".status").prop("disabled", isGroundedTerrain($("#p1")));
-			$("#p2").find(".status").prop("disabled", isGroundedTerrain($("#p2")));
-		} else {
-			$("#p1").find("[value='Asleep']").prop("disabled", false);
-			$("#p1").find(".status").prop("disabled", false);
-			$("#p2").find("[value='Asleep']").prop("disabled", false);
-			$("#p2").find(".status").prop("disabled", false);
-		}
-		break;
-	}
-}
-
-function isGroundedTerrain(pokeInfo) {
-	return $("#gravity").prop("checked") || pokeInfo.find(".type1").val() !== "Flying" && pokeInfo.find(".type2").val() !== "Flying" &&
-            pokeInfo.find(".ability").val() !== "Levitate" && pokeInfo.find(".item").val() !== "Air Balloon";
-}*/
-
 // Need to close over "lastClicked", so we'll do it the old-fashioned way to avoid
 // needlessly polluting the global namespace.
 var stickyMoves = (function () {
@@ -2041,7 +2002,6 @@ $(document).ready(function () {
 		gameJQuery.prop("checked", true);
 		gameJQuery.change();
 	}
-	//$(".terrain-trigger").bind("change keyup", getTerrainEffects);
 	//$(".calc-trigger").bind("change keyup", calculate);
 	$(".set-selector").select2({
 		"formatResult": function (object) {
