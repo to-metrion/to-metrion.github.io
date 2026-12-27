@@ -962,7 +962,7 @@ $(".set-selector").bind("change", function () {
 	var formeObj = $(this).siblings().find(".forme").parent();
 	itemObj.prop("disabled", false);
 	if (pokemon.formes) {
-		showFormes(formeObj, setName, pokemonName, pokemon);
+		showFormes(pokemon, setName, pokemonName, formeObj);
 	} else {
 		formeObj.hide();
 		abilityObj.change();
@@ -1008,30 +1008,26 @@ function prependSpeciesAbilities(abilityList, pokeObjID, abilityObj) {
 	}
 }
 
-function showFormes(formeObj, setName, pokemonName, pokemon) {
-	let formeOptions = getSelectOptions(pokemon.formes, false, getFormeNum(setName, pokemonName));
+function showFormes(pokemon, setName, pokemonName, formeObj) {
+	let formeOptions = getSelectOptions(pokemon.formes, false, pokemon.formes.indexOf(getFormeName(setName, pokemonName)));
 	formeObj.children("select").find("option").remove().end().append(formeOptions).change();
 	formeObj.show();
 }
 
 const BLANK_SET = "Blank Set";
-function getFormeNum(setName, pokemonName) {
+function getFormeName(setName, pokemonName) {
 	if (setName === BLANK_SET) {
-		return 0;
+		return pokemonName;
 	}
 	let set = setdexAll[pokemonName][setName];
 	if (set.forme) {
-		return pokedex[pokemonName].formes.indexOf(set.forme);
+		return set.forme;
 	} else if (set.isGmax) {
-		return 1;
-	} else if (set.item) {
-		if (set.item !== "Eviolite" && (set.item.endsWith("ite") || set.item.endsWith("ite X"))) {
-			return 1;
-		} else if (set.item.endsWith("ite Y")) {
-			return 2;
-		}
+		return pokemonName + "-Gmax";
+	} else if (set.item in MEGA_STONE_LOOKUP) {
+		return MEGA_STONE_LOOKUP[set.item];
 	}
-	return 0;
+	return pokemonName;
 }
 
 function setSelectValueIfValid(select, value, fallback) {
@@ -1526,9 +1522,8 @@ function validateSetdex(ignoreMoves = false) {
 		}
 		for (const [setName, setObj] of Object.entries(speciesSets)) {
 			let outputText = [];
-			if (setObj.item && items.indexOf(setObj.item) == -1 &&
-				!(pokedexEntry.formes && pokedexEntry.formes[getFormeNum(setName, speciesName)].startsWith("Mega"))) {
-					outputText.push("item " + setObj.item);
+			if (setObj.item && items.indexOf(setObj.item) == -1 && !(setObj.item in MEGA_STONE_LOOKUP)) {
+				outputText.push("item " + setObj.item);
 			}
 			if (pokedexEntry.abilities && setObj.ability && pokedexEntry.abilities.indexOf(setObj.ability) == -1) {
 				outputText.push("ability " + setObj.ability);
@@ -1557,6 +1552,7 @@ function validateSetdex(ignoreMoves = false) {
 	if (!failedValidation) {
 		console.log("No " + (ignoreMoves ? "non-move " : "") + "validation issues found for gameId " + gameId + ".");
 	}
+	return !failedValidation;
 }
 
 // Damage map functions

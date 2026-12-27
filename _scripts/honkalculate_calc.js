@@ -75,9 +75,9 @@ function calculate() {}
 function MassPokemon(speciesName, setName) {
 	let pokemon = pokedex[speciesName];
 	let set = setdex[speciesName][setName];
-	let formeNum = getFormeNum(setName, speciesName);
-	if (formeNum != 0) {
-		pokemon = pokedex[pokemon.formes[formeNum]];
+	let formeName = getFormeName(setName, speciesName);
+	if (formeName != speciesName) {
+		pokemon = pokedex[formeName];
 	}
 	let autoLevel = parseInt(localStorage.getItem(LOCAL_AUTOLEVEL_KEY_PREFIX + gameId));
 	let massPoke = {
