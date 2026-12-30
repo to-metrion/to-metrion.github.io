@@ -939,11 +939,13 @@ function calcSTABMod(attacker, move, description) {
 	}
 	if (attacker.isTerastal && attacker.teraType === "Stellar") {
 		description.attackerTera = attacker.teraType;
-		if (!isFirstHit && !attacker.name.includes("Terapagos")) {
-			// return standard STAB when not calcing the first hit for Stellar hits - except Terapagos
+		if (!isFirstHit) {
+			// return standard STAB when not calcing the first hit for Stellar hits
 			return attacker.hasType(moveType) ? 0x1800 : 0x1000;
 		}
-		description.attackerTeraFirstHit = getFirstHitText(ATTACK_TEXT, move.hits);
+		if (!attacker.name.includes("Terapagos")) {
+			description.attackerTeraFirstHit = getFirstHitText(ATTACK_TEXT, move.hits);
+		}
 		return attacker.hasType(moveType) ? 0x2000 : 0x1333; // https://www.smogon.com/forums/threads/scarlet-violet-battle-mechanics-research.3709545/post-9894284
 	}
 	let stabMod = 0x1000;
