@@ -700,18 +700,32 @@ title: Battle Facilities Calculator
 			</div>
 			<!--squirrelboy1225's HTML additions are right here-->
 			<span>
-				<p>Please enter your custom set(s) here.</p>
-				Spread Name: <input type="text" id="spreadName" style="width: 60%" value="My Custom Set(s)">
+				<p>Enter your custom set(s) here.</p>
+				Spread Name: <input type="text" id="spreadName" style="width: 60%" value="My Custom Set">
 				<br>
 				<textarea rows="9" cols="40" id="customMon"></textarea>
 				<br>
 				<script type="text/javascript" src="../_scripts/import_custom.js"></script>
 				<div>
-					<button type="button" onclick="savecustom()">Save</button> <button type="button" onclick="deletecustom()">Delete Custom Sets</button>
+					<button type="button" onclick="saveCustom()">Save</button>
+					<button type="button" onclick="openDeleteModal()">Manage Custom Sets</button>
+					<div id="deleteModal" class="modal">
+						<div class="modal-content">
+							<span class="close">&times;</span>
+							<table id="deleteSetsTable" class="stripe row-border order-column">
+								<thead>
+									<tr>
+										<th></th> <!-- 0 checkboxes -->
+										<th>Set Name</th> <!-- 1 -->
+									</tr>
+								</thead>
+							</table>
+						</div>
+					</div>
 					<input class="right gen-specific g8 g9" type="checkbox" id="startGimmick"><label class="right gen-specific g8 g9" for="startGimmick" id="startGimmick-label">Start</label>
 				</div>
 
-				<p>You may need to refresh the page after deleting your custom sets. If you encounter a bug, please <a href="https://github.com/to-metrion/to-metrion.github.io/issues">report it</a>!</p>
+				<p>If you encounter any bugs, please <a href="https://github.com/to-metrion/to-metrion.github.io/issues">report</a> them!</p>
 			</span>
 		</div>
 	</div><!--End Field panel-->
@@ -1087,6 +1101,14 @@ title: Battle Facilities Calculator
 	</div>
 </div>
 
+<!--The css for the dataTable used in Damage Results-->
+<link type="text/css" rel="stylesheet" href="../_css/datatables.css">
+<!-- jquery.dataTables is incompatible with newer versions of jQuery -->
+<script type="text/javascript" src="https://cdn.datatables.net/3.1.8/js/dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/fixedcolumns/6.1.2/js/dataTables.fixedColumns.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/fixedcolumns/6.1.2/js/fixedColumns.dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/select/4.1.1/js/dataTables.select.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/select/4.1.1/js/select.dataTables.min.js"></script>
 
 <script type="text/javascript" src="../_scripts/select2.min.js"></script>
 <script type="text/javascript" src="../_scripts/game_data/pokedex.js"></script>

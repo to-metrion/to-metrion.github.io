@@ -429,54 +429,114 @@ $(".mode").change(function () {
 $(document).ready(function () {
 	$(".calc-trigger").bind("change keyup", calculate);
 	calculate();
+	// place the delete button on the left side of the table, in alignment with the search bar
+	$(".dt-layout-end").first().prepend(
+		"<button style='position:relative;margin-top:3px;font-size:small' class='btn btn-fit' onclick='deleteSelectedSets()'>Delete Selected Sets</button>"
+	);
 });
 
-/******************/
-/*  EV OPTIMIZER  */
-/******************/
 
-/*function optimizeEVs(side, mon) {
-	//log(mon.rawStats)
-	var basehp = ~~$(side).find(".hp .base").val();
-	var baseat = ~~$(side).find(".at .base").val();
-	var basedf = ~~$(side).find(".df .base").val();
-	var basesa = ~~$(side).find(".sa .base").val();
-	var basesd = ~~$(side).find(".sd .base").val();
-	var basesp = ~~$(side).find(".sp .base").val();
-	var ivshp = ~~$(side).find(".hp .ivs").val();
-	var ivsat = ~~$(side).find(".at .ivs").val();
-	var ivsdf = ~~$(side).find(".df .ivs").val();
-	var ivssa = ~~$(side).find(".sa .ivs").val();
-	var ivssd = ~~$(side).find(".sd .ivs").val();
-	var ivssp = ~~$(side).find(".sp .ivs").val();
-	var evshp = ~~$(side).find(".hp .evs").val();
-	var evsat = ~~$(side).find(".at .evs").val();
-	var evsdf = ~~$(side).find(".df .evs").val();
-	var evssa = ~~$(side).find(".sa .evs").val();
-	var evssd = ~~$(side).find(".sd .evs").val();
-	var evssp = ~~$(side).find(".sp .evs").val();
-	var nature = NATURES[mon.nature];
-	var level = ~~mon.level;
-	var natureVals = ["1", "1", "1", "1", "1"];
-	console.log(nature)
-	var hp0 = Math.floor((basehp * 2 + ivshp + Math.floor(evshp / 4)) * level / 100) + level + 10;
-	var at0 = Math.floor((Math.floor((baseat * 2 + ivsat + Math.floor(evsat / 4)) * level / 100) + 5) * natureVals[0]);
-	var df0 = Math.floor((Math.floor((basedf * 2 + ivsdf + Math.floor(evsdf / 4)) * level / 100) + 5) * natureVals[1]);
-	var sa0 = Math.floor((Math.floor((basesa * 2 + ivssa + Math.floor(evssa / 4)) * level / 100) + 5) * natureVals[2]);
-	var sd0 = Math.floor((Math.floor((basesd * 2 + ivssd + Math.floor(evssd / 4)) * level / 100) + 5) * natureVals[3]);
-	var sp0 = Math.floor((Math.floor((basesp * 2 + ivssp + Math.floor(evssp / 4)) * level / 100) + 5) * natureVals[4]);
-	switch (nature[0]) {
-		case "at":
-		natureVals[0] = 1.1;
-		break;
-		case "df":
-		natureVals[1] = 1.1;
-		break;
+// Delete sets modal
+
+var deleteModal = document.getElementById("deleteModal");
+
+function openDeleteModal() {
+	if (Object.keys(SETDEX_CUSTOM).length == 0) {
+		return;
 	}
-	console.log(hp);
-	console.log(at);
-	console.log(df);
-	console.log(sa);
-	console.log(sd);
-	console.log(sp);
-}*/
+	deleteModal.style.display = "block"; // make modal appear
+	$("body").addClass("stop-scrolling"); // prevent the body from scrolling
+	drawSetsTable();
+}
+
+function drawSetsTable() {
+	deleteSetsTable.clear();
+	let setNames = [];
+	for (let speciesName of Object.keys(SETDEX_CUSTOM)) {
+		for (let setName of Object.keys(SETDEX_CUSTOM[speciesName])) {
+			setNames.push({
+				"displayName": speciesName + " (" + setName + ")",
+				"setName": setName,
+				"speciesName": speciesName,
+			});
+		}
+	}
+	deleteSetsTable.rows.add(setNames).draw();
+}
+
+// functionality for the modal's X button
+$(".close").bind("keyup keydown click change", () => closeDeleteModal());
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+	if (event.target == deleteModal) {
+		closeDeleteModal();
+	}
+}
+
+function closeDeleteModal() {
+	deleteModal.style.display = "none"; // make modal disappear
+	$("body").removeClass("stop-scrolling") // reenable scrolling for the body
+}
+
+var deleteSetsTable = new DataTable('#deleteSetsTable', {
+	columnDefs: [
+		{
+			orderable: false,
+			render: DataTable.render.select(),
+			width: "5%", // this gives the column a small width
+			targets: 0 // checkboxes = col 0
+		}
+	],
+	columns: [
+		{},
+		{ data: "displayName" },
+	],
+	order: [[1, 'asc']], // set names = col 1
+	paging: false,
+	scrollY: "70%",
+	select: {
+		style: "multi",
+	},
+	info: false
+});
+
+function deleteSelectedSets() {
+	let selectedData = deleteSetsTable.rows({ selected: true }).data();
+	if (selectedData.length == 0) {
+		return;
+	}
+	let plural = selectedData.length == 1 ? "" : "s";
+	if (!confirm("Are you sure you want to delete " + selectedData.length + " set" + plural + "?")) {
+		return;
+	}
+
+	if (selectedData.length == deleteSetsTable.rows().count()) {
+		// if all sets are selected, reset the custom objects
+		SETDEX_CUSTOM = {};
+		setdexAll = setdex;
+		localStorage.removeItem("custom");
+	} else {
+		// remove each selected set from the setdexes
+		for (let i = 0; i < selectedData.length; i++) {
+			let setData = selectedData[i];
+			// three structures need to be updated to reflect the deleted sets: SETDEX_CUSTOM, setdexAll, and localStorage.custom
+			deleteFromSetdex(SETDEX_CUSTOM, setData.speciesName, setData.setName);
+			deleteFromSetdex(setdexAll, setData.speciesName, setData.setName)
+		}
+		localStorage.setItem("custom", JSON.stringify(SETDEX_CUSTOM));
+	}
+	alert("Custom set" + plural + " deleted!");
+	drawSetsTable();
+}
+
+function deleteFromSetdex(setdex, speciesName, setName) {
+	if (!(speciesName in setdex) || !(setName in setdex[speciesName])) {
+		return;
+	}
+	if (Object.keys(setdex[speciesName]).length == 1) {
+		delete setdex[speciesName];
+	} else {
+		delete setdex[speciesName][setName];
+	}
+}
