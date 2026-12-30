@@ -94,7 +94,8 @@ function getDamageResultADV(attacker, defender, move, field) {
 		(defender.ability === "Water Absorb" && moveType === "Water") ||
 		(defender.ability === "Wonder Guard" && typeEffectiveness <= 1 && !["Struggle", "Beat Up", "Future Sight", "Doom Desire"].includes(move.name)) ||
 		(defender.ability === "Soundproof" && move.isSound) ||
-		(defender.ability === "Sturdy" && move.isMLG)) {
+		(defender.ability === "Sturdy" && move.isMLG) ||
+		(defender.ability === "Damp" && move.isExplosive)) {
 		description.defenderAbility = defender.ability;
 		return {"damage": [0], "description": buildDescription(description)};
 	}

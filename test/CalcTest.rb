@@ -25,7 +25,7 @@ class CalcTest < Minitest::Test
 	def loadCustomSet(setPaste)
 		find("#customMon").set(setPaste)
 		accept_alert do
-			page.execute_script("savecustom()")
+			page.execute_script("saveCustom()")
 		end
 	end
 

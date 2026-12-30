@@ -24,14 +24,25 @@ function validate(obj, min, max) {
 	obj.val(Math.max(min, Math.min(max, ~~obj.val())));
 }
 
+var manuallySetCrits = [
+	[ false, false, false, false ],
+	[ false, false, false, false ],
+];
+
+$(".move-crit").change(function () {
+	let sideIndex = this.id.slice(-2, -1) === "R" ? 1 : 0;
+	let moveIndex = parseInt(this.id.slice(-1)) - 1;
+	manuallySetCrits[sideIndex][moveIndex] = $(this).prop("checked");
+});
+
 $(".max").bind("keyup change", function () {
-	var poke = $(this).closest(".poke-info");
+	let poke = $(this).closest(".poke-info");
 	calcHP(poke);
 	calcStats(poke);
 });
 
 $(".max-level").bind("keyup change", function () {
-	var poke = $(this).closest(".poke-info");
+	let poke = $(this).closest(".poke-info");
 	calcHP(poke);
 	calcStats(poke);
 });
@@ -453,7 +464,7 @@ function autoTerrainAbilities(ability) {
 function autoSetWeatherTerrain(currentAbility, newAbility, opponentAbility) {
 	setNewFieldEffect("weather", currentAbility, newAbility, opponentAbility, manuallySetWeather, autoWeatherAbilities);
 	let newTerrain = setNewFieldEffect("terrain", currentAbility, newAbility, opponentAbility, manuallySetTerrain, autoTerrainAbilities);
-	if (currentAbility !== newAbility && curTerrain !== newTerrain && (curTerrain || newTerrain)) {
+	if (newTerrain !== null && currentAbility !== newAbility && curTerrain !== newTerrain && (curTerrain || newTerrain)) {
 		terrainChange(newTerrain);
 	}
 }
@@ -464,16 +475,18 @@ function setNewFieldEffect(effectType, currentAbility, newAbility, opponentAbili
 	let newAbilityEffect = effectAbilities(newAbility);
 	// check if setting a new effect
 	if (newAbilityEffect !== "") {
-		if (!(newAbility in strongWeatherAbilities) &&
-			Object.values(strongWeatherAbilities).includes(currentEffect) && !(currentAbility in strongWeatherAbilities)) {
-			return;
+		if (effectType == "weather" &&
+			!(newAbility in strongWeatherAbilities) &&
+			!(currentAbility in strongWeatherAbilities) &&
+			Object.values(strongWeatherAbilities).includes(currentEffect)) {
+			return null;
 		}
 		newEffect = newAbilityEffect;
 	}
-	// check if need to switch to the opponent's effect
+	// check if the opponent has an effect that needs to be switched to
 	else if (effectAbilities(currentAbility) !== currentEffect) {
 		// don't change to the opponent's effect if this mon's old ability doesn't match the current effect
-		return;
+		return null;
 	} else if (effectAbilities(opponentAbility)) {
 		newEffect = effectAbilities(opponentAbility);
 	}
@@ -611,7 +624,7 @@ function applyDownload(oldAbility, newAbility, pokeNum) {
 	let downloaderIndex = pokeNum - 1;
 	let opponentIndex = downloaderIndex === 0 ? 1 : 0;
 	// if an active Download is deactivated, reverse the effect of Download that was previously applied
-	let undoEffect = !$(".isActivated")[downloaderIndex].checked || (oldAbility === "Download" && newAbility !== "Download");
+	let undoEffect = !$(".isActivated")[downloaderIndex].checked || oldAbility === "Download";
 	if (undoEffect) {
 		// if undoing the effect, undo the stat that was previously applied (not based on the current opponent stats)
 		applyBoostChange(pokeNum, appliedDownloadStat[downloaderIndex], -1);
@@ -630,7 +643,8 @@ function applyDownload(oldAbility, newAbility, pokeNum) {
 // Due to the additional logic associated with them, Embody Aspect and Download are handled separately
 var statAbilities = {
 	"Intrepid Sword": AT,
-	"Dauntless Shield": DF
+	"Dauntless Shield": DF,
+	"Special Order": SA
 }
 
 function applyStatAbilities(oldAbility, newAbility, pokeNum) {
@@ -783,8 +797,9 @@ $(".move-selector").change(function () {
 	moveGroupObj.children(".move-bp").val(move.bp);
 	moveGroupObj.children(".move-type").val(move.type);
 	moveGroupObj.children(".move-cat").val(move.category);
-	let forceCrit = move.alwaysCrit || (!isNeutralizingGas && ability === "Merciless" && move.category && $(".status")[pokeInfo.prop("id") == "p1" ? 1 : 0].value.endsWith("Poisoned"));
-	moveGroupObj.children(".move-crit").prop("checked", forceCrit);
+	let opponentIndex = pokeInfo.prop("id") == "p1" ? 1 : 0;
+	let applyMerciless = ability === "Merciless" && $(".status")[opponentIndex].value.endsWith("Poisoned") && move.category && !isNeutralizingGas;
+	moveGroupObj.children(".move-crit").prop("checked", move.alwaysCrit || applyMerciless);
 	let moveHits = moveGroupObj.children(".move-hits");
 	moveHits.empty();
 	let maxMultiHits = move.maxMultiHits;
@@ -804,6 +819,8 @@ $(".move-selector").change(function () {
 	if (!($(this).closest("poke-info").find(".max").prop("checked"))) {
 		moveGroupObj.children(".move-z").prop(".move-max", false);
 	}
+	let moveIndex = parseInt(moveGroupObj.prop("class").slice(-1)) - 1;
+	manuallySetCrits[opponentIndex == 0 ? 1 : 0][moveIndex];
 });
 
 var oldItemNames = {
@@ -945,7 +962,7 @@ $(".set-selector").bind("change", function () {
 	var formeObj = $(this).siblings().find(".forme").parent();
 	itemObj.prop("disabled", false);
 	if (pokemon.formes) {
-		showFormes(formeObj, setName, pokemonName, pokemon);
+		showFormes(pokemon, setName, pokemonName, formeObj);
 	} else {
 		formeObj.hide();
 		abilityObj.change();
@@ -991,30 +1008,26 @@ function prependSpeciesAbilities(abilityList, pokeObjID, abilityObj) {
 	}
 }
 
-function showFormes(formeObj, setName, pokemonName, pokemon) {
-	let formeOptions = getSelectOptions(pokemon.formes, false, getFormeNum(setName, pokemonName));
+function showFormes(pokemon, setName, pokemonName, formeObj) {
+	let formeOptions = getSelectOptions(pokemon.formes, false, pokemon.formes.indexOf(getFormeName(setName, pokemonName)));
 	formeObj.children("select").find("option").remove().end().append(formeOptions).change();
 	formeObj.show();
 }
 
 const BLANK_SET = "Blank Set";
-function getFormeNum(setName, pokemonName) {
+function getFormeName(setName, pokemonName) {
 	if (setName === BLANK_SET) {
-		return 0;
+		return pokemonName;
 	}
 	let set = setdexAll[pokemonName][setName];
 	if (set.forme) {
-		return pokedex[pokemonName].formes.indexOf(set.forme);
+		return set.forme;
 	} else if (set.isGmax) {
-		return 1;
-	} else if (set.item) {
-		if (set.item !== "Eviolite" && (set.item.endsWith("ite") || set.item.endsWith("ite X"))) {
-			return 1;
-		} else if (set.item.endsWith("ite Y")) {
-			return 2;
-		}
+		return pokemonName + "-Gmax";
+	} else if (set.item in MEGA_STONE_LOOKUP) {
+		return MEGA_STONE_LOOKUP[set.item];
 	}
-	return 0;
+	return pokemonName;
 }
 
 function setSelectValueIfValid(select, value, fallback) {
@@ -1075,45 +1088,6 @@ $(".forme").change(function () {
 	//    container.find(".percent-hp").val($(this).val() === "Zygarde-Complete" ? "50" : "100").keyup();
 	//}
 });
-
-/*function getTerrainEffects() {
-	var className = $(this).prop("className");
-	className = className.substring(0, className.indexOf(" "));
-	switch (className) {
-	case "type1":
-	case "type2":
-	case "ability":
-	case "item":
-		var id = $(this).closest(".poke-info").prop("id");
-		let terrainValue = $("input:checkbox[name='terrain']:checked").val();
-		if (terrainValue === "Electric") {
-			$("#" + id).find("[value='Asleep']").prop("disabled", isGroundedTerrain($("#" + id)));
-		} else if (terrainValue === "Misty") {
-			$("#" + id).find(".status").prop("disabled", isGroundedTerrain($("#" + id)));
-		}
-		break;
-	default:
-		$("input:checkbox[name='terrain']").not(this).prop("checked", false);
-		if ($(this).prop("checked") && $(this).val() === "Electric") {
-			$("#p1").find("[value='Asleep']").prop("disabled", isGroundedTerrain($("#p1")));
-			$("#p2").find("[value='Asleep']").prop("disabled", isGroundedTerrain($("#p2")));
-		} else if ($(this).prop("checked") && $(this).val() === "Misty") {
-			$("#p1").find(".status").prop("disabled", isGroundedTerrain($("#p1")));
-			$("#p2").find(".status").prop("disabled", isGroundedTerrain($("#p2")));
-		} else {
-			$("#p1").find("[value='Asleep']").prop("disabled", false);
-			$("#p1").find(".status").prop("disabled", false);
-			$("#p2").find("[value='Asleep']").prop("disabled", false);
-			$("#p2").find(".status").prop("disabled", false);
-		}
-		break;
-	}
-}
-
-function isGroundedTerrain(pokeInfo) {
-	return $("#gravity").prop("checked") || pokeInfo.find(".type1").val() !== "Flying" && pokeInfo.find(".type2").val() !== "Flying" &&
-            pokeInfo.find(".ability").val() !== "Levitate" && pokeInfo.find(".item").val() !== "Air Balloon";
-}*/
 
 // Need to close over "lastClicked", so we'll do it the old-fashioned way to avoid
 // needlessly polluting the global namespace.
@@ -1531,7 +1505,7 @@ function Side(format, terrain, weather, isAuraFairy, isAuraDark, isAuraBreak, is
 	this.isRuinBeads = isRuinBeads;
 }
 
-// note that this function only checks the setdex against the currently selected game.
+// This function only checks the setdex against the currently selected game.
 function validateSetdex(ignoreMoves = false) {
 	let failedValidation = false;
 	for (const [speciesName, speciesSets] of Object.entries(setdex)) {
@@ -1548,9 +1522,8 @@ function validateSetdex(ignoreMoves = false) {
 		}
 		for (const [setName, setObj] of Object.entries(speciesSets)) {
 			let outputText = [];
-			if (setObj.item && items.indexOf(setObj.item) == -1 &&
-				!(pokedexEntry.formes && pokedexEntry.formes[getFormeNum(setName, speciesName)].startsWith("Mega"))) {
-					outputText.push("item " + setObj.item);
+			if (setObj.item && items.indexOf(setObj.item) == -1 && !(setObj.item in MEGA_STONE_LOOKUP)) {
+				outputText.push("item " + setObj.item);
 			}
 			if (pokedexEntry.abilities && setObj.ability && pokedexEntry.abilities.indexOf(setObj.ability) == -1) {
 				outputText.push("ability " + setObj.ability);
@@ -1579,6 +1552,7 @@ function validateSetdex(ignoreMoves = false) {
 	if (!failedValidation) {
 		console.log("No " + (ignoreMoves ? "non-move " : "") + "validation issues found for gameId " + gameId + ".");
 	}
+	return !failedValidation;
 }
 
 // Damage map functions
@@ -2024,7 +1998,6 @@ $(document).ready(function () {
 		gameJQuery.prop("checked", true);
 		gameJQuery.change();
 	}
-	//$(".terrain-trigger").bind("change keyup", getTerrainEffects);
 	//$(".calc-trigger").bind("change keyup", calculate);
 	$(".set-selector").select2({
 		"formatResult": function (object) {

@@ -281,7 +281,8 @@ function getDamageResult(attacker, defender, move, field) {
 		move.isBullet && defender.curAbility === "Bulletproof" ||
 		move.isSound && defender.curAbility === "Soundproof" ||
 		move.isWind && defender.curAbility === "Wind Rider" ||
-		move.isMLG && defender.curAbility === "Sturdy") {
+		move.isMLG && defender.curAbility === "Sturdy" ||
+		move.isExplosive && defender.curAbility === "Damp") {
 		description.defenderAbility = defender.curAbility;
 		return {"damage": [0], "description": buildDescription(description)};
 	}
@@ -938,11 +939,13 @@ function calcSTABMod(attacker, move, description) {
 	}
 	if (attacker.isTerastal && attacker.teraType === "Stellar") {
 		description.attackerTera = attacker.teraType;
-		if (!isFirstHit && !attacker.name.includes("Terapagos")) {
-			// return standard STAB when not calcing the first hit for Stellar hits - except Terapagos
+		if (!isFirstHit) {
+			// return standard STAB when not calcing the first hit for Stellar hits
 			return attacker.hasType(moveType) ? 0x1800 : 0x1000;
 		}
-		description.attackerTeraFirstHit = getFirstHitText(ATTACK_TEXT, move.hits);
+		if (!attacker.name.includes("Terapagos")) {
+			description.attackerTeraFirstHit = getFirstHitText(ATTACK_TEXT, move.hits);
+		}
 		return attacker.hasType(moveType) ? 0x2000 : 0x1333; // https://www.smogon.com/forums/threads/scarlet-violet-battle-mechanics-research.3709545/post-9894284
 	}
 	let stabMod = 0x1000;
@@ -1747,13 +1750,7 @@ function resolveIntimidate(targetAbility, targetItem, changeStat) {
 	}
 
 	if (targetItem === "Adrenaline Orb") {
-		let speedChange = 1;
-		if (targetAbility === "Contrary") {
-			speedChange = -1;
-		} else if (targetAbility === "Simple") {
-			speedChange = 2;
-		}
-		changeStat("target", SP, speedChange);
+		changeStat("target", SP, abilityModifiedStage(targetAbility, 1));
 	}
 
 	changeStat("target", AT, atkChange);
@@ -1806,27 +1803,31 @@ function resolveSeeds(item, terrain, ability, changeStat) {
 	if (!stat) {
 		return;
 	}
-	let stageChange = ability === "Simple" ? 2 : ability === "Contrary" ? -1 : 1;
-	changeStat("source", stat, stageChange);
+	changeStat("source", stat, abilityModifiedStage(ability, 1));
 }
 
 function resolveWeaknessPolicy(ability, changeStat) {
-	let stageChange = ability === "Simple" ? 4 : ability === "Contrary" ? -2 : 2;
+	stageChange = abilityModifiedStage(ability, 2);
 	changeStat("source", AT, stageChange);
 	changeStat("source", SA, stageChange);
 }
 
 function resolveOmniboost(ability, stageChange, changeStat) {
-	if (ability === "Simple") {
-		stageChange *= 2;
-	} else if (ability === "Contrary") {
-		stageChange *= -1;
-	}
+	stageChange = abilityModifiedStage(ability, stageChange);
 	changeStat("source", AT, stageChange);
 	changeStat("source", DF, stageChange);
 	changeStat("source", SA, stageChange);
 	changeStat("source", SD, stageChange);
 	changeStat("source", SP, stageChange);
+}
+
+function abilityModifiedStage(ability, stageChange) {
+	if (ability === "Simple") {
+		return stageChange * 2;
+	} else if (ability === "Contrary") {
+		return -stageChange;
+	}
+	return stageChange;
 }
 
 function checkMinimize(p1, p2) {

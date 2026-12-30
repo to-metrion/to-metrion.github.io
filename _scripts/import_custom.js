@@ -16,16 +16,8 @@ var showdownFormes = {
 if (localStorage.getItem("custom") != null) {
 	var SETDEX_CUSTOM = JSON.parse(localStorage.getItem("custom"));
 }
-var deletecustom = function () {
-	if (confirm("Are you sure you want to delete all your custom sets?")) {
-		SETDEX_CUSTOM = {};
-		localStorage.removeItem("custom");
-		setdexAll = setdex;
-		alert("Custom sets deleted!");
-	}
-};
 
-var savecustom = function () {
+var saveCustom = function () {
 	//first, to parse it all from the PS format
 	let string = $("#customMon").val();
 	let importArray = string.split("\n");

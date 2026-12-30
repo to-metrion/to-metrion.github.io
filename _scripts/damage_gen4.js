@@ -129,7 +129,8 @@ function getDamageResultPtHGSS(attacker, defender, move, field) {
 		(moveType === "Electric" && ["Motor Drive", "Volt Absorb"].indexOf(defender.curAbility) !== -1) ||
 		(moveType === "Ground" && defender.curAbility === "Levitate" && !isGrounded(defender, field)) ||
 		(move.isSound && defender.curAbility === "Soundproof") ||
-		(move.isMLG && defender.curAbility === "Sturdy")) {
+		(move.isMLG && defender.curAbility === "Sturdy") ||
+		(move.isExplosive && defender.ability === "Damp")) {
 		description.defenderAbility = defender.curAbility;
 		return {"damage": [0], "description": buildDescription(description)};
 	}

@@ -200,6 +200,7 @@ var MOVES_RBY = {
 		"type": "Normal",
 		"category": "Physical",
 		"isSpread": true,
+		"isExplosive": true,
 		"acc": 100
 	},
 	"Fire Blast": {
@@ -568,6 +569,7 @@ var MOVES_RBY = {
 		"type": "Normal",
 		"category": "Physical",
 		"isSpread": true,
+		"isExplosive": true,
 		"acc": 100
 	},
 	"Sing": {
@@ -4449,6 +4451,7 @@ var MOVES_SM = $.extend(true, {}, MOVES_XY, {
 		"category": "Special",
 		"isSpread": true,
 		"hasRecoil": true,
+		"isExplosive": true,
 		"zp": 200,
 		"acc": 100
 	},
@@ -5204,6 +5207,7 @@ var MOVES_SS = $.extend(true, {}, MOVES_SM, {
 		"type": "Fairy",
 		"category": "Special",
 		"isSpread": true,
+		"isExplosive": true,
 		"acc": 100
 	},
 	"Surging Strikes": {

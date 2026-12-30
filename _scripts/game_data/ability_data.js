@@ -310,3 +310,13 @@ var ABILITIES_SV = ABILITIES_SS.concat([
 	"Embody Aspect",
 	"Tera Shell"
 ]);
+var ABILITIES_CHAMPS = ABILITIES_SV.concat([
+	"Dragonize",
+	"Mega Sol",
+	"Piercing Drill",
+	"Spicy Spray",
+	"Eelevate",
+	"Fire Mane",
+	"Aura Guard",
+	"Special Order"
+]);

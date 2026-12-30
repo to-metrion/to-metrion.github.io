@@ -75,9 +75,9 @@ function calculate() {}
 function MassPokemon(speciesName, setName) {
 	let pokemon = pokedex[speciesName];
 	let set = setdex[speciesName][setName];
-	let formeNum = getFormeNum(setName, speciesName);
-	if (formeNum != 0) {
-		pokemon = pokedex[pokemon.formes[formeNum]];
+	let formeName = getFormeName(setName, speciesName);
+	if (formeName != speciesName) {
+		pokemon = pokedex[formeName];
 	}
 	let autoLevel = parseInt(localStorage.getItem(LOCAL_AUTOLEVEL_KEY_PREFIX + gameId));
 	let massPoke = {
@@ -467,7 +467,7 @@ function placeBsBtn() {
 		let massCalcInfo = performCalculations();
 		let endTime = performance.now();
 		console.log("honkalculated " + massCalcInfo.setsCount + " sets in " + Math.round(endTime - startTime) + "ms");
-		$("#ohkoCounter").text("OHKOs: " + Math.round(massCalcInfo.ohkoCount * 100 / massCalcInfo.setsCount) + "% (" + massCalcInfo.ohkoCount + "/" + massCalcInfo.setsCount + ")");
+		$("#ohkoCounter").text((mode === "one-vs-all" ? "Guaranteed " : "") + "OHKOs: " + Math.round(massCalcInfo.ohkoCount * 100 / massCalcInfo.setsCount) + "% (" + massCalcInfo.ohkoCount + "/" + massCalcInfo.setsCount + ")");
 	});
 }
 

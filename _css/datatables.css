@@ -580,3 +580,51 @@ table.dataTable td {
     margin-top: 0.5em;
   }
 }
+
+div.dt-scroll-body {
+  thead,
+  tfoot {
+    tr {
+      height: 0;
+
+      th, td {
+        height: 0 !important;
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+        border-top-width: 0px !important;
+        border-bottom-width: 0px !important;
+
+        div.dt-scroll-sizing {
+          height: 0 !important;
+          overflow: hidden !important;
+        }
+      }
+    }
+  }
+}
+
+.dt-search {
+  float: right;
+  text-align: right;
+}
+.dt-search input {
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 5px;
+  background-color: transparent;
+  margin-top: 3px;
+  margin-left: 3px;
+  margin-right: 16px;
+}
+.dt-search {
+  color: #aeafb1;
+}
+@media screen and (max-width: 640px) {
+  .dt-search {
+    float: none;
+    text-align: center;
+  }
+  .dt-search {
+    margin-top: 0.5em;
+  }
+}
