@@ -426,60 +426,48 @@ $(".mode").change(function () {
 	window.location.replace('honkalculate' + linkExtension + '?mode=' + $(this).attr("id"));
 });
 
+const TABLE_BUTTON_STYLE_CLASS = "<button style='position:relative;margin-top:3px;margin-right:6px;font-size:small' class='btn btn-fit' ";
+const CLOSE_BUTTON = "</button>";
 $(document).ready(function () {
 	$(".calc-trigger").bind("change keyup", calculate);
 	calculate();
-	// place the delete button on the left side of the table, in alignment with the search bar
-	$(".dt-layout-end").first().prepend(
-		"<button style='position:relative;margin-top:3px;font-size:small' class='btn btn-fit' onclick='deleteSelectedSets()'>Delete Selected Sets</button>"
-	);
+
+	// place buttons on the left side of the modal's table, in vertical alignment with the table's search bar
+	let tableHeader = $(".dt-layout-end").first();
+	tableHeader.prepend(TABLE_BUTTON_STYLE_CLASS + "onclick='renameSelectedSets()'>Rename Selected Sets" + CLOSE_BUTTON);
+	tableHeader.prepend(TABLE_BUTTON_STYLE_CLASS + "onclick='deleteSelectedSets()'>Delete Selected Sets" + CLOSE_BUTTON);
 });
 
 
-// Delete sets modal
+// Set management modal
 
-var deleteModal = document.getElementById("deleteModal");
+var setsModal = document.getElementById("setsModal");
 
-function openDeleteModal() {
+function openSetsModal() {
 	if (Object.keys(SETDEX_CUSTOM).length == 0) {
 		return;
 	}
-	deleteModal.style.display = "block"; // make modal appear
+	setsModal.style.display = "block"; // make modal appear
 	$("body").addClass("stop-scrolling"); // prevent the body from scrolling
 	drawSetsTable();
 }
 
-function drawSetsTable() {
-	deleteSetsTable.clear();
-	let setNames = [];
-	for (let speciesName of Object.keys(SETDEX_CUSTOM)) {
-		for (let setName of Object.keys(SETDEX_CUSTOM[speciesName])) {
-			setNames.push({
-				"displayName": speciesName + " (" + setName + ")",
-				"setName": setName,
-				"speciesName": speciesName,
-			});
-		}
-	}
-	deleteSetsTable.rows.add(setNames).draw();
-}
-
 // functionality for the modal's X button
-$(".close").bind("keyup keydown click change", () => closeDeleteModal());
+$(".close").bind("keyup keydown click change", () => closeSetsModal());
 
 // When the user clicks anywhere outside of the modal, close it
 window.onclick = function(event) {
-	if (event.target == deleteModal) {
-		closeDeleteModal();
+	if (event.target == setsModal) {
+		closeSetsModal();
 	}
 }
 
-function closeDeleteModal() {
-	deleteModal.style.display = "none"; // make modal disappear
+function closeSetsModal() {
+	setsModal.style.display = "none"; // make modal disappear
 	$("body").removeClass("stop-scrolling") // reenable scrolling for the body
 }
 
-var deleteSetsTable = new DataTable('#deleteSetsTable', {
+var manageSetsTable = new DataTable('#manageSetsTable', {
 	columnDefs: [
 		{
 			orderable: false,
@@ -496,13 +484,31 @@ var deleteSetsTable = new DataTable('#deleteSetsTable', {
 	paging: false,
 	scrollY: "70%",
 	select: {
-		style: "multi",
+		style: "multi", // each click selects an additional checkbox without having to use ctrl/shift
 	},
-	info: false
+	info: false // remove the text under the table
 });
 
+function drawSetsTable() {
+	manageSetsTable.clear();
+	let setNames = [];
+	for (let speciesName of Object.keys(SETDEX_CUSTOM)) {
+		if (!(speciesName in pokedex)) {
+			continue;
+		}
+		for (let setName of Object.keys(SETDEX_CUSTOM[speciesName])) {
+			setNames.push({
+				"displayName": speciesName + " (" + setName + ")",
+				"setName": setName,
+				"speciesName": speciesName,
+			});
+		}
+	}
+	manageSetsTable.rows.add(setNames).draw();
+}
+
 function deleteSelectedSets() {
-	let selectedData = deleteSetsTable.rows({ selected: true }).data();
+	let selectedData = manageSetsTable.rows({ selected: true }).data();
 	if (selectedData.length == 0) {
 		return;
 	}
@@ -511,7 +517,7 @@ function deleteSelectedSets() {
 		return;
 	}
 
-	if (selectedData.length == deleteSetsTable.rows().count()) {
+	if (selectedData.length == manageSetsTable.rows().count()) {
 		// if all sets are selected, reset the custom objects
 		SETDEX_CUSTOM = {};
 		setdexAll = setdex;
@@ -539,4 +545,61 @@ function deleteFromSetdex(setdex, speciesName, setName) {
 	} else {
 		delete setdex[speciesName][setName];
 	}
+}
+
+function renameSelectedSets() {
+	let selectedData = manageSetsTable.rows({ selected: true }).data();
+	if (selectedData.length == 0) {
+		return;
+	}
+	let newName = prompt("Enter new set name:", "My Custom Set");
+	if (!newName) {
+		return;
+	}
+	// initially go through the selected sets to validate the new name and check for existing entries
+	let existingCount = 0;
+	let speciesSet = new Set();
+	for (let i = 0; i < selectedData.length; i++) {
+		let setData = selectedData[i];
+		if (rejectSet(setData.speciesName, newName)) {
+			return;
+		}
+		if (speciesSet.has(setData.speciesName)) {
+			alert("Error: can only rename one set per species at a time.");
+			return;
+		}
+		speciesSet.add(setData.speciesName);
+		if (newName != setData.setName && newName in SETDEX_CUSTOM[setData.speciesName]) {
+			existingCount++;
+		}
+	}
+	if (existingCount == selectedData.length && existingCount > 1) {
+		alert("This operation will only overwrite existing sets. No sets renamed.");
+		return;
+	}
+	if (existingCount > 0 &&
+		!confirm("This operation will overwrite " + existingCount + " existing set" + (existingCount == 1 ? "" : "s") + ". Do you wish to proceed?")) {
+		return;
+	}
+
+	// update each selected set in the setdexes
+	for (let i = 0; i < selectedData.length; i++) {
+		let setData = selectedData[i];
+		// three structures need to be updated to reflect the renamed sets: SETDEX_CUSTOM, setdexAll, and localStorage.custom
+		renameInSetdex(SETDEX_CUSTOM, setData.speciesName, setData.setName, newName);
+		renameInSetdex(setdexAll, setData.speciesName, setData.setName, newName);
+	}
+	localStorage.setItem("custom", JSON.stringify(SETDEX_CUSTOM));
+	alert("Custom set" + (selectedData.length == 1 ? "" : "s") + " renamed to " + newName);
+	drawSetsTable();
+}
+
+function renameInSetdex(setdex, speciesName, oldSetName, newSetName) {
+	if (!(speciesName in setdex) ||
+		!(oldSetName in setdex[speciesName]) ||
+		oldSetName === newSetName) {
+		return;
+	}
+	setdex[speciesName][newSetName] = setdex[speciesName][oldSetName];
+	delete setdex[speciesName][oldSetName];
 }
